@@ -1,0 +1,1393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Differentiability & Continuity — AP Calculus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] },
+    startup: { typeset: true }
+  };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js" async></script>
+<style>
+  :root {
+    --ink: #2d2640;
+    --ink-muted: #7a6e8a;
+    --ink-faint: #b0a8c0;
+    --bg: #faf7ff;
+    --bg-card: #ffffff;
+    --bg-warm: #f3effa;
+    --accent: #8b6fc9;
+    --accent-light: #ede8f9;
+    --green: #3a7d5a;
+    --green-light: #d6f5e6;
+    --red: #c0566a;
+    --red-light: #fde8ec;
+    --amber: #b07a30;
+    --amber-light: #fef3d8;
+    --border: #e4ddf2;
+    --border-strong: #c8bee0;
+    --tab-active: #8b6fc9;
+    --serif: 'DM Serif Display', serif;
+    --sans: 'Plus Jakarta Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+    --radius: 12px;
+    --shadow: 0 2px 8px rgba(139,111,201,0.08), 0 4px 20px rgba(139,111,201,0.06);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #ede8f9;
+      --ink-muted: #a89ec0;
+      --ink-faint: #6b6080;
+      --bg: #1a1626;
+      --bg-card: #221e30;
+      --bg-warm: #1e1a2c;
+      --accent: #b89ee8;
+      --accent-light: #2e2448;
+      --green: #6bcf9a;
+      --green-light: #0e2e1e;
+      --red: #f0849a;
+      --red-light: #3a1020;
+      --amber: #f0c070;
+      --amber-light: #2e1e06;
+      --border: #2e2840;
+      --border-strong: #3e3658;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .hero {
+    background: linear-gradient(135deg, #d8ccf5 0%, #f5c8e0 50%, #c8e8f5 100%);
+    color: #2d2640;
+    padding: 3.5rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 60px,
+      rgba(255,255,255,0.2) 60px,
+      rgba(255,255,255,0.2) 61px
+    );
+  }
+  .hero-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(45,38,64,0.5);
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: #2d2640;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: #6b3fa0;
+  }
+  .hero-objective {
+    font-size: 15px;
+    color: rgba(45,38,64,0.7);
+    max-width: 560px;
+    margin: 0 auto 1.5rem;
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: var(--radius);
+    padding: 0.75rem 1.25rem;
+    background: rgba(255,255,255,0.4);
+  }
+  .hero-meta {
+    font-size: 13px;
+    color: rgba(45,38,64,0.45);
+  }
+
+  /* NAV */
+  .nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+  }
+  .nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 0;
+    max-width: 900px;
+    margin: 0 auto;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    background: none;
+    border: none;
+    padding: 0.85rem 1.25rem;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .nav-btn:hover { color: var(--ink); }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN */
+  main { max-width: 900px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+  section { padding: 3rem 0 1rem; }
+  section + section { border-top: 1px solid var(--border); }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: 1.85rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 1.5rem 0 0.5rem;
+  }
+  p { margin-bottom: 0.9rem; color: var(--ink); }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin: 1.25rem 0;
+    box-shadow: var(--shadow);
+  }
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0;
+  }
+  .card.accent-left { border-left: 3px solid var(--accent); }
+  .card.green-left { border-left: 3px solid var(--green); }
+  .card.red-left { border-left: 3px solid var(--red); }
+  .card.amber-left { border-left: 3px solid var(--amber); }
+
+  /* CALLOUTS */
+  .callout {
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 15px;
+  }
+  .callout.info { background: var(--accent-light); border-left: 3px solid var(--accent); }
+  .callout.success { background: var(--green-light); border-left: 3px solid var(--green); }
+  .callout.warning { background: var(--amber-light); border-left: 3px solid var(--amber); }
+  .callout.danger { background: var(--red-light); border-left: 3px solid var(--red); }
+  .callout-title { font-weight: 600; margin-bottom: 0.3rem; font-size: 14px; letter-spacing: 0.03em; }
+
+  /* MATH BLOCK */
+  .math-block {
+    background: var(--bg-warm);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin: 1rem 0;
+    text-align: center;
+    font-size: 1.05em;
+    overflow-x: auto;
+  }
+
+  /* STEPS */
+  .step-list { list-style: none; counter-reset: steps; padding: 0; }
+  .step-list li {
+    counter-increment: steps;
+    display: flex;
+    flex-direction: row;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    align-items: flex-start;
+  }
+  .step-list li::before {
+    content: counter(steps);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    width: 28px;
+    height: 28px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+
+  /* CANVAS */
+  canvas { display: block; border-radius: 6px; }
+
+  /* INTERACTIVE */
+  .interactive-wrap {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    box-shadow: var(--shadow);
+  }
+  .control-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0.75rem 0;
+    flex-wrap: wrap;
+  }
+  .control-label {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    min-width: 100px;
+    flex-shrink: 0;
+  }
+  input[type=range] {
+    flex: 1;
+    min-width: 120px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .control-val {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    min-width: 60px;
+    text-align: right;
+  }
+
+  select {
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  button.btn {
+    padding: 0.5rem 1.1rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-card);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  button.btn:hover { background: var(--bg-warm); }
+  button.btn.primary {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  button.btn.primary:hover { opacity: 0.88; }
+
+  /* STATUS BADGE */
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.65rem;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .badge.ok { background: var(--green-light); color: var(--green); }
+  .badge.no { background: var(--red-light); color: var(--red); }
+  .badge.warn { background: var(--amber-light); color: var(--amber); }
+
+  /* TABLE */
+  table.concept-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    margin: 1rem 0;
+  }
+  table.concept-table th {
+    text-align: left;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 2px solid var(--border-strong);
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  table.concept-table td {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  /* QUIZ */
+  .quiz-q {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin: 1rem 0;
+    box-shadow: var(--shadow);
+  }
+  .quiz-q .q-text { font-weight: 500; margin-bottom: 0.75rem; }
+  .quiz-q .options { display: flex; flex-direction: column; gap: 0.5rem; }
+  .quiz-q label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background 0.1s;
+  }
+  .quiz-q label:hover { background: var(--bg-warm); }
+  .quiz-q label input { accent-color: var(--accent); margin-top: 3px; flex-shrink: 0; }
+  .quiz-q .feedback {
+    margin-top: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    font-size: 14px;
+    display: none;
+  }
+  .quiz-q .feedback.correct { background: var(--green-light); color: var(--green); display: block; }
+  .quiz-q .feedback.wrong { background: var(--red-light); color: var(--red); display: block; }
+  .quiz-q .check-btn {
+    margin-top: 0.75rem;
+    padding: 0.45rem 1rem;
+    border-radius: 6px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: white;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* PROGRESS */
+  .progress-bar-wrap { height: 6px; background: var(--border); border-radius: 3px; margin: 0.5rem 0; }
+  .progress-bar { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.4s; }
+
+  /* WORKED EXAMPLE STEPPER */
+  .stepper-wrap { margin: 1rem 0; }
+  .stepper-steps { display: none; flex-direction: column; gap: 0.75rem; }
+  .stepper-steps.open { display: flex; }
+  .step-card {
+    background: var(--bg-warm);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+  }
+  .step-card-title { font-size: 12px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.35rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero { padding: 2.5rem 1.25rem 2rem; }
+    main { padding: 0 1rem 3rem; }
+    h2 { font-size: 1.5rem; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero-tag">AP Calculus AB · Interactive Study Tool</p>
+  <h1>Differentiability<br>&amp; <em>Continuity</em></h1>
+  <div class="hero-objective">
+    <strong style="color:rgba(255,255,255,0.75)">Learning Objective:</strong> After using this, you should be able to classify any function at a point as continuous, differentiable, both, or neither — and explain <em>why</em>.
+  </div>
+  <p class="hero-meta">By Shrika &mdash; AP Calculus AB</p>
+</header>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <nav class="nav" role="navigation" aria-label="Section navigation">
+    <button class="nav-btn active" onclick="goTo('concepts')">Concepts</button>
+    <button class="nav-btn" onclick="goTo('continuity')">Continuity</button>
+    <button class="nav-btn" onclick="goTo('differentiability')">Differentiability</button>
+    <button class="nav-btn" onclick="goTo('connection')">The Connection</button>
+    <button class="nav-btn" onclick="goTo('examples')">Worked Examples</button>
+    <button class="nav-btn" onclick="goTo('interactive')">Interactive Graph</button>
+    <button class="nav-btn" onclick="goTo('practice')">Practice</button>
+  </nav>
+</div>
+
+<main>
+
+<!-- SECTION 1: OVERVIEW -->
+<section id="concepts">
+  <p class="section-label">01 — Overview</p>
+  <h2>What are we studying?</h2>
+  <p>Two of the most fundamental ideas in calculus are <strong>continuity</strong> and <strong>differentiability</strong>. They describe the behavior of a function at a specific point — and it turns out they are deeply related.</p>
+
+  <div class="card-grid">
+    <div class="card accent-left">
+      <h3 style="margin-top:0">Continuity</h3>
+      <p style="font-size:14.5px">A function has no "holes, jumps, or breaks" at a point. You can draw it without lifting your pencil.</p>
+    </div>
+    <div class="card green-left">
+      <h3 style="margin-top:0">Differentiability</h3>
+      <p style="font-size:14.5px">A function has a well-defined tangent line (instantaneous slope) at a point. The derivative exists there.</p>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <div class="callout-title">⚡ The Key Relationship</div>
+    <strong>Differentiable → Continuous.</strong> If a function is differentiable at a point, it must be continuous there.<br>
+    <strong>Continuous ≠ Differentiable.</strong> A function can be continuous but <em>not</em> differentiable (e.g., a sharp corner).
+  </div>
+</section>
+
+<!-- SECTION 2: CONTINUITY -->
+<section id="continuity">
+  <p class="section-label">02 — Continuity</p>
+  <h2>Continuity at a Point</h2>
+
+  <p>A function $f$ is <strong>continuous at $x = a$</strong> if and only if all three conditions hold:</p>
+
+  <ol class="step-list">
+    <li><strong>$f(a)$ is defined.</strong> The function actually has a value at a.</li>
+    <li><strong>$\displaystyle\lim_{x \to a} f(x)$ exists.</strong> The left-hand and right-hand limits are equal.</li>
+    <li><strong>$\displaystyle\lim_{x \to a} f(x) = f(a)$.</strong> The limit equals the actual function value.</li>
+  </ol>
+
+  <div class="math-block">
+    $$f \text{ is continuous at } a \iff \lim_{x \to a} f(x) = f(a)$$
+  </div>
+
+  <h3>Types of Discontinuity</h3>
+  <table class="concept-table">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>What it looks like</th>
+        <th>Which condition fails?</th>
+        <th>Removable?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Removable</strong> (hole)</td>
+        <td>Open circle on the graph; limit exists but equals wrong value or function undefined</td>
+        <td>Condition 3 (or 1)</td>
+        <td><span class="badge ok">Yes</span></td>
+      </tr>
+      <tr>
+        <td><strong>Jump</strong></td>
+        <td>Graph "jumps" — left and right limits exist but differ</td>
+        <td>Condition 2</td>
+        <td><span class="badge no">No</span></td>
+      </tr>
+      <tr>
+        <td><strong>Infinite</strong></td>
+        <td>Vertical asymptote — function blows up to $\pm\infty$</td>
+        <td>Condition 2</td>
+        <td><span class="badge no">No</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout info">
+    <div class="callout-title">Tip: Checking Left and Right Limits</div>
+    For condition 2, compute $\displaystyle\lim_{x\to a^-} f(x)$ and $\displaystyle\lim_{x\to a^+} f(x)$ separately. The overall limit exists only if both one-sided limits are equal.
+  </div>
+</section>
+
+<!-- SECTION 3: DIFFERENTIABILITY -->
+<section id="differentiability">
+  <p class="section-label">03 — Differentiability</p>
+  <h2>Differentiability at a Point</h2>
+
+  <p>A function $f$ is <strong>differentiable at $x = a$</strong> if the following limit exists:</p>
+
+  <div class="math-block">
+    $$f'(a) = \lim_{h \to 0} \frac{f(a+h) - f(a)}{h}$$
+  </div>
+
+  <p>This limit is the slope of the tangent line at $x = a$. For it to exist, the limit from the left and the limit from the right must both exist <em>and be equal</em>.</p>
+
+  <h3>When is a function NOT differentiable at a point?</h3>
+  <div class="card-grid">
+    <div class="card red-left">
+      <h3 style="margin-top:0;color:var(--red)">Sharp Corner / Cusp</h3>
+      <p style="font-size:14px">Left-side slope ≠ right-side slope. Classic example: $f(x) = |x|$ at $x = 0$. From the left, slope is $-1$; from the right, slope is $+1$.</p>
+    </div>
+    <div class="card red-left">
+      <h3 style="margin-top:0;color:var(--red)">Vertical Tangent</h3>
+      <p style="font-size:14px">Slope becomes infinite. Example: $f(x) = x^{1/3}$ at $x = 0$. The tangent line is vertical — slope is undefined.</p>
+    </div>
+    <div class="card red-left">
+      <h3 style="margin-top:0;color:var(--red)">Discontinuity</h3>
+      <p style="font-size:14px">If $f$ is not continuous at $a$, it cannot be differentiable there. The limit definition requires the function to be defined and nearby values to converge.</p>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <div class="callout-title">Common Mistake</div>
+    "The function is smooth-looking, so it must be differentiable." Not always! Always verify using the limit definition or check for corners, cusps, and vertical tangents algebraically.
+  </div>
+</section>
+
+<!-- SECTION 4: THE CONNECTION -->
+<section id="connection">
+  <p class="section-label">04 — The Connection</p>
+  <h2>Differentiability implies Continuity</h2>
+
+  <p>This is one of the most important theorems in early calculus. Here it is, stated precisely:</p>
+  <div class="callout info">
+    <div class="callout-title">Theorem</div>
+    If $f$ is differentiable at $x = a$, then $f$ is continuous at $x = a$.
+  </div>
+
+  <h3>Proof sketch</h3>
+  <p>If $f'(a)$ exists, then:</p>
+  <div class="math-block" style="text-align:left;font-size:0.95em">
+    $$\lim_{x\to a} [f(x) - f(a)] = \lim_{x\to a} \frac{f(x)-f(a)}{x-a} \cdot (x-a) = f'(a) \cdot 0 = 0$$
+  </div>
+  <p>So $\displaystyle\lim_{x\to a} f(x) = f(a)$, which is exactly the definition of continuity.</p>
+
+  <h3>The contrapositive is equally important</h3>
+  <div class="callout warning">
+    <div class="callout-title">Contrapositive</div>
+    If $f$ is <em>not</em> continuous at $x = a$, then $f$ is <em>not</em> differentiable at $x = a$. (Discontinuous ⟹ not differentiable.)
+  </div>
+
+  <h3>Summary Diagram</h3>
+  <div style="display:flex; flex-direction:column; align-items:center; gap:0; margin: 1rem 0;">
+    <div style="display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; align-items:center;">
+      <div style="background:var(--accent); color:white; padding:0.75rem 1.5rem; border-radius:8px; font-weight:600; text-align:center; min-width:160px">
+        Differentiable at <em>a</em>
+      </div>
+      <div style="font-size:1.5rem; color:var(--accent)">⟹</div>
+      <div style="background:var(--green); color:white; padding:0.75rem 1.5rem; border-radius:8px; font-weight:600; text-align:center; min-width:160px">
+        Continuous at <em>a</em>
+      </div>
+    </div>
+    <div style="margin-top:0.75rem; font-size:14px; color:var(--ink-muted); text-align:center">
+      But <strong>continuous</strong> does <em>not</em> imply differentiable. The reverse arrow <strong>fails</strong>.
+    </div>
+    <div style="margin-top:0.5rem; display:flex; gap:1rem; flex-wrap:wrap; justify-content:center; align-items:center;">
+      <div style="background:var(--green); color:white; padding:0.75rem 1.5rem; border-radius:8px; font-weight:600; text-align:center; min-width:160px; opacity:0.6">
+        Continuous at <em>a</em>
+      </div>
+      <div style="font-size:1.5rem; color:var(--red)">✗</div>
+      <div style="background:var(--accent); color:white; padding:0.75rem 1.5rem; border-radius:8px; font-weight:600; text-align:center; min-width:160px; opacity:0.6">
+        Differentiable at <em>a</em>
+      </div>
+    </div>
+    <div style="margin-top:0.5rem; font-size:13px; color:var(--red); font-style:italic">e.g., f(x) = |x| is continuous but not differentiable at x = 0</div>
+  </div>
+
+  <h3>The 2×2 Classification</h3>
+  <table class="concept-table">
+    <thead><tr><th></th><th>Differentiable at <em>a</em></th><th>Not Differentiable at <em>a</em></th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Continuous at <em>a</em></strong></td>
+        <td><span class="badge ok">✓ Possible</span><br><small style="color:var(--ink-muted)">e.g., f(x)=x² at x=0</small></td>
+        <td><span class="badge warn">✓ Possible</span><br><small style="color:var(--ink-muted)">e.g., f(x)=|x| at x=0</small></td>
+      </tr>
+      <tr>
+        <td><strong>Not Continuous at <em>a</em></strong></td>
+        <td><span class="badge no">✗ Impossible</span><br><small style="color:var(--ink-muted)">Differentiable ⟹ Continuous</small></td>
+        <td><span class="badge warn">✓ Possible</span><br><small style="color:var(--ink-muted)">e.g., jump discontinuity</small></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- SECTION 5: WORKED EXAMPLES -->
+<section id="examples">
+  <p class="section-label">05 — Worked Examples</p>
+  <h2>Step-by-Step Examples</h2>
+
+  <!-- EXAMPLE 1 -->
+  <div class="card">
+    <h3 style="margin-top:0">Example 1: Checking Continuity with a Piecewise Function</h3>
+    <p>Is the following function continuous at $x = 2$?</p>
+    <div class="math-block">
+      $$f(x) = \begin{cases} x^2 - 1 & x < 2 \\ 3 & x = 2 \\ 2x - 1 & x > 2 \end{cases}$$
+    </div>
+    <button class="btn primary" onclick="toggleSteps('ex1')">Show Step-by-Step Solution</button>
+    <div class="stepper-steps" id="ex1">
+      <div class="step-card">
+        <div class="step-card-title">Step 1 — Is $f(2)$ defined?</div>
+        <p style="margin:0">Yes. The middle case tells us $f(2) = 3$. ✓</p>
+      </div>
+      <div class="step-card">
+        <div class="step-card-title">Step 2 — Does $\lim_{x\to 2} f(x)$ exist?</div>
+        <p style="margin:0;margin-bottom:0.5rem">Check both one-sided limits:</p>
+        <p style="margin:0">$\displaystyle\lim_{x\to 2^-} f(x) = \lim_{x\to 2^-}(x^2 - 1) = (2)^2 - 1 = 3$</p>
+        <p style="margin:0">$\displaystyle\lim_{x\to 2^+} f(x) = \lim_{x\to 2^+}(2x - 1) = 2(2) - 1 = 3$</p>
+        <p style="margin:0.5rem 0 0">Both one-sided limits equal 3, so $\displaystyle\lim_{x\to 2}f(x) = 3$. ✓</p>
+      </div>
+      <div class="step-card">
+        <div class="step-card-title">Step 3 — Does the limit equal $f(2)$?</div>
+        <p style="margin:0">$\displaystyle\lim_{x\to 2}f(x) = 3 = f(2)$. ✓</p>
+      </div>
+      <div class="callout success" style="margin-top:0.5rem">
+        <div class="callout-title">Conclusion</div>
+        All three conditions hold. $f$ is <strong>continuous</strong> at $x = 2$.
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAMPLE 2 -->
+  <div class="card">
+    <h3 style="margin-top:0">Example 2: Is $f(x) = |x|$ Differentiable at $x = 0$?</h3>
+    <p>$f(x) = |x|$ is continuous everywhere — but is it differentiable at the origin?</p>
+    <button class="btn primary" onclick="toggleSteps('ex2')">Show Step-by-Step Solution</button>
+    <div class="stepper-steps" id="ex2">
+      <div class="step-card">
+        <div class="step-card-title">Step 1 — Write the limit definition</div>
+        <p style="margin:0">$\displaystyle f'(0) = \lim_{h\to 0}\frac{|0+h| - |0|}{h} = \lim_{h\to 0}\frac{|h|}{h}$</p>
+      </div>
+      <div class="step-card">
+        <div class="step-card-title">Step 2 — Check the left-side limit ($h \to 0^-$)</div>
+        <p style="margin:0">When $h < 0$: $|h| = -h$, so $\dfrac{|h|}{h} = \dfrac{-h}{h} = -1$</p>
+        <p style="margin:0.4rem 0 0">$\displaystyle\lim_{h\to 0^-}\frac{|h|}{h} = -1$</p>
+      </div>
+      <div class="step-card">
+        <div class="step-card-title">Step 3 — Check the right-side limit ($h \to 0^+$)</div>
+        <p style="margin:0">When $h > 0$: $|h| = h$, so $\dfrac{|h|}{h} = \dfrac{h}{h} = 1$</p>
+        <p style="margin:0.4rem 0 0">$\displaystyle\lim_{h\to 0^+}\frac{|h|}{h} = 1$</p>
+      </div>
+      <div class="step-card">
+        <div class="step-card-title">Step 4 — Compare one-sided limits</div>
+        <p style="margin:0">$\displaystyle\lim_{h\to 0^-} = -1 \neq 1 = \lim_{h\to 0^+}$</p>
+        <p style="margin:0.4rem 0 0">The two-sided limit does <strong>not</strong> exist.</p>
+      </div>
+      <div class="callout danger" style="margin-top:0.5rem">
+        <div class="callout-title">Conclusion</div>
+        $f(x) = |x|$ is <strong>not differentiable</strong> at $x = 0$. The graph has a sharp corner. The left slope is $-1$ and the right slope is $+1$, which do not agree.
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAMPLE 3 -->
+  <div class="card">
+    <h3 style="margin-top:0">Example 3: Find $k$ So That $f$ is Differentiable at $x = 1$</h3>
+    <div class="math-block">
+      $$f(x) = \begin{cases} kx^2 + 3 & x \leq 1 \\ 4x + k - 2 & x > 1 \end{cases}$$
+    </div>
+    <p>Differentiability requires continuity first, then equal derivatives from both sides.</p>
+    <button class="btn primary" onclick="toggleSteps('ex3')">Show Step-by-Step Solution</button>
+    <div class="stepper-steps" id="ex3">
+      <div class="step-card">
+        <div class="step-card-title">Step 1 — Continuity at $x = 1$ (left = right)</div>
+        <p style="margin:0">$\displaystyle\lim_{x\to 1^-} f(x) = k(1)^2 + 3 = k + 3$</p>
+        <p style="margin:0.3rem 0 0">$\displaystyle\lim_{x\to 1^+} f(x) = 4(1) + k - 2 = k + 2$</p>
+        <p style="margin:0.4rem 0 0">Set equal: $k + 3 = k + 2 \implies 3 = 2$. This is a contradiction!</p>
+      </div>
+      <div class="callout warning" style="margin-top:0.5rem">
+        <div class="callout-title">Conclusion</div>
+        There is <strong>no value of $k$</strong> that makes this function differentiable at $x = 1$, because no value of $k$ makes it continuous there. The left and right limits differ by 1 regardless of $k$.
+      </div>
+      <div class="step-card">
+        <div class="step-card-title">Lesson from Example 3</div>
+        <p style="margin:0">Always check <em>continuity first</em> before checking differentiability. If continuity fails, differentiability is automatically ruled out.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: INTERACTIVE -->
+<section id="interactive">
+  <p class="section-label">06 — Interactive</p>
+  <h2>Explore Continuity &amp; Differentiability</h2>
+  <p>Select a function, then drag the point to explore whether it is continuous and differentiable at that location. Watch the tangent lines update in real time.</p>
+
+  <div class="interactive-wrap">
+    <div class="control-row">
+      <label class="control-label" for="fnSelect">Function:</label>
+      <select id="fnSelect" onchange="updateGraph()">
+        <option value="abs">f(x) = |x|</option>
+        <option value="x2">f(x) = x²</option>
+        <option value="cbrt">f(x) = x^(1/3)</option>
+        <option value="jump">Piecewise (jump)</option>
+        <option value="hole">Piecewise (hole)</option>
+        <option value="smooth">Piecewise (smooth)</option>
+      </select>
+    </div>
+    <div class="control-row">
+      <label class="control-label" for="xSlider">Point x = a:</label>
+      <input type="range" id="xSlider" min="-2.5" max="2.5" step="0.05" value="0" oninput="updateGraph()">
+      <span class="control-val" id="xVal">a = 0.00</span>
+    </div>
+
+    <div style="position:relative; width:100%; max-width:700px; margin:0 auto;">
+      <canvas id="mainCanvas" width="700" height="360" style="width:100%;border:1px solid var(--border);border-radius:8px;background:var(--bg-card)"></canvas>
+    </div>
+
+    <div id="statusBox" style="margin-top:1rem; display:flex; gap:1rem; flex-wrap:wrap;">
+      <div style="flex:1; min-width:180px; padding:0.75rem 1rem; border-radius:8px; background:var(--bg-warm); border:1px solid var(--border)">
+        <div style="font-size:12px;color:var(--ink-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.25rem">Continuous at a?</div>
+        <div id="contStatus" style="font-size:1.1rem;font-weight:600">—</div>
+      </div>
+      <div style="flex:1; min-width:180px; padding:0.75rem 1rem; border-radius:8px; background:var(--bg-warm); border:1px solid var(--border)">
+        <div style="font-size:12px;color:var(--ink-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.25rem">Differentiable at a?</div>
+        <div id="diffStatus" style="font-size:1.1rem;font-weight:600">—</div>
+      </div>
+      <div style="flex:1; min-width:180px; padding:0.75rem 1rem; border-radius:8px; background:var(--bg-warm); border:1px solid var(--border)">
+        <div style="font-size:12px;color:var(--ink-muted);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.25rem">Derivative f'(a)</div>
+        <div id="derivVal" style="font-size:1.1rem;font-weight:600;font-family:var(--mono)">—</div>
+      </div>
+    </div>
+
+    <div id="explanationBox" style="margin-top:0.75rem; padding:0.85rem 1rem; border-radius:8px; font-size:14px; background:var(--accent-light); color:var(--accent); border-left:3px solid var(--accent)"></div>
+  </div>
+
+  <!-- SECANT LINE EXPLORER -->
+  <h3>Secant → Tangent: Visualizing the Derivative</h3>
+  <p>As $h \to 0$, the secant slope $\dfrac{f(a+h)-f(a)}{h}$ approaches the derivative. Drag $h$ toward zero to see this:</p>
+
+  <div class="interactive-wrap">
+    <div class="control-row">
+      <label class="control-label" for="secA">Point a:</label>
+      <input type="range" id="secA" min="-2" max="2" step="0.1" value="1" oninput="updateSecant()">
+      <span class="control-val" id="secAVal">1.0</span>
+    </div>
+    <div class="control-row">
+      <label class="control-label" for="secH">Step h:</label>
+      <input type="range" id="secH" min="0.05" max="2" step="0.05" value="1.5" oninput="updateSecant()">
+      <span class="control-val" id="secHVal">h = 1.50</span>
+    </div>
+    <div style="position:relative; width:100%; max-width:700px; margin:0 auto;">
+      <canvas id="secantCanvas" width="700" height="300" style="width:100%;border:1px solid var(--border);border-radius:8px;background:var(--bg-card)"></canvas>
+    </div>
+    <div id="secantInfo" style="margin-top:0.75rem;font-family:var(--mono);font-size:14px;background:var(--bg-warm);padding:0.75rem 1rem;border-radius:8px;border:1px solid var(--border)"></div>
+  </div>
+</section>
+
+<!-- SECTION 7: PRACTICE -->
+<section id="practice">
+  <p class="section-label">07 — Practice</p>
+  <h2>Practice Problems</h2>
+  <p>Answer all five questions. Get instant feedback — and the full solution if you miss one.</p>
+
+  <div id="score-wrap" style="margin-bottom:1rem">
+    <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--ink-muted);margin-bottom:4px">
+      <span>Progress</span>
+      <span id="scoreText">0 / 5 answered</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar" style="width:0%"></div></div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="quiz-q" id="q1">
+    <div class="q-text">1. Which condition is <em>not</em> required for $f$ to be continuous at $x = a$?</div>
+    <div class="options">
+      <label><input type="radio" name="q1" value="a"> $f(a)$ is defined</label>
+      <label><input type="radio" name="q1" value="b"> $\displaystyle\lim_{x\to a} f(x)$ exists</label>
+      <label><input type="radio" name="q1" value="c"> $f'(a)$ exists</label>
+      <label><input type="radio" name="q1" value="d"> $\displaystyle\lim_{x\to a} f(x) = f(a)$</label>
+    </div>
+    <button class="check-btn" onclick="checkQ(1,'c','Correct! The derivative $f\'(a)$ is NOT required for continuity. A function can be continuous at a point without being differentiable there (e.g., $f(x)=|x|$ at $x=0$).','Wrong. $f\'(a)$ is NOT required for continuity — a function can be continuous but not differentiable. The three required conditions involve the limit, the function value, and their equality.')">Check Answer</button>
+    <div class="feedback" id="fb1"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="quiz-q" id="q2">
+    <div class="q-text">2. The function $f(x) = |x - 3|$ at $x = 3$ is:</div>
+    <div class="options">
+      <label><input type="radio" name="q2" value="a"> Continuous and differentiable</label>
+      <label><input type="radio" name="q2" value="b"> Continuous but NOT differentiable</label>
+      <label><input type="radio" name="q2" value="c"> Differentiable but NOT continuous</label>
+      <label><input type="radio" name="q2" value="d"> Neither continuous nor differentiable</label>
+    </div>
+    <button class="check-btn" onclick="checkQ(2,'b','Correct! $f(x)=|x-3|$ is continuous everywhere (no breaks or holes). But at $x=3$, the graph has a sharp corner: the left slope is $-1$ and the right slope is $+1$, so the derivative does not exist.','Not quite. $f(x)=|x-3|$ is continuous (it has no breaks), but at $x=3$ there is a sharp corner. The left-hand slope is $-1$ and the right-hand slope is $+1$, so the derivative limit does not exist. Continuous but NOT differentiable.')">Check Answer</button>
+    <div class="feedback" id="fb2"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="quiz-q" id="q3">
+    <div class="q-text">3. If $f$ is differentiable at $x = a$, which statement MUST be true?</div>
+    <div class="options">
+      <label><input type="radio" name="q3" value="a"> $f$ has a local maximum or minimum at $x = a$</label>
+      <label><input type="radio" name="q3" value="b"> $f$ is increasing at $x = a$</label>
+      <label><input type="radio" name="q3" value="c"> $f$ is continuous at $x = a$</label>
+      <label><input type="radio" name="q3" value="d"> $f''(a)$ exists</label>
+    </div>
+    <button class="check-btn" onclick="checkQ(3,'c','Correct! Differentiability implies continuity — this is the key theorem. If $f\'(a)$ exists, then $f$ must be continuous at $a$. The other options are not guaranteed.','Not quite. The correct answer is (c): differentiability implies continuity. Having a derivative does not tell you about local extrema, direction of increase, or second derivatives.')">Check Answer</button>
+    <div class="feedback" id="fb3"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="quiz-q" id="q4">
+    <div class="q-text">4. Consider $g(x) = \begin{cases} x^2 & x \leq 1 \\ 2x - 1 & x > 1 \end{cases}$. At $x = 1$, $g$ is:</div>
+    <div class="options">
+      <label><input type="radio" name="q4" value="a"> Continuous and differentiable</label>
+      <label><input type="radio" name="q4" value="b"> Continuous but NOT differentiable</label>
+      <label><input type="radio" name="q4" value="c"> Differentiable but NOT continuous</label>
+      <label><input type="radio" name="q4" value="d"> Neither continuous nor differentiable</label>
+    </div>
+    <button class="check-btn" onclick="checkQ(4,'a','Correct! Check continuity: $\lim_{x\to1^-}x^2 = 1$, $\lim_{x\to1^+}(2x-1) = 1$, and $g(1)=1$. All three match — continuous ✓. Check differentiability: left derivative = $2x|_{x=1} = 2$, right derivative = $2$. Both slopes equal 2 — differentiable ✓.','Not quite. The correct answer is (a). Left limit: $1^2=1$. Right limit: $2(1)-1=1$. Value: $g(1)=1$. All equal — continuous! Left derivative: slope of $x^2$ at 1 is $2x|_1=2$. Right derivative: slope of $2x-1$ is $2$. Both equal — differentiable!')">Check Answer</button>
+    <div class="feedback" id="fb4"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="quiz-q" id="q5">
+    <div class="q-text">5. Which of the following functions is continuous at $x = 0$ but NOT differentiable there?</div>
+    <div class="options">
+      <label><input type="radio" name="q5" value="a"> $f(x) = x^2$</label>
+      <label><input type="radio" name="q5" value="b"> $f(x) = \sin(x)$</label>
+      <label><input type="radio" name="q5" value="c"> $f(x) = |x|$</label>
+      <label><input type="radio" name="q5" value="d"> $f(x) = \dfrac{1}{x}$</label>
+    </div>
+    <button class="check-btn" onclick="checkQ(5,'c','Correct! $f(x)=|x|$ is continuous at $x=0$ (value = limit = 0), but has a sharp corner there. The left slope is $-1$ and the right slope is $+1$, so the derivative does not exist. This is the canonical example of continuous-but-not-differentiable.','Not quite. The answer is (c) $|x|$. Options (a) $x^2$ and (b) $\\sin(x)$ are both continuous AND differentiable at $x=0$. Option (d) $1/x$ is not even defined at $x=0$, so it is neither continuous nor differentiable there.')">Check Answer</button>
+    <div class="feedback" id="fb5"></div>
+  </div>
+
+  <div id="finalScore" style="display:none; margin-top:1.5rem; text-align:center; padding:1.5rem; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);">
+    <div style="font-family:var(--serif);font-size:2rem;" id="finalMsg"></div>
+    <div style="color:var(--ink-muted);margin-top:0.5rem;font-size:15px" id="finalSub"></div>
+  </div>
+</section>
+
+</main>
+
+<footer style="background:var(--bg-warm);border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:13px;color:var(--ink-muted)">
+  <p>AP Calculus AB — Differentiability &amp; Continuity · By Shrika</p>
+</footer>
+
+<script>
+// NAV SCROLL
+function goTo(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const navH = document.querySelector('.nav-wrap').offsetHeight;
+  const top = el.getBoundingClientRect().top + window.pageYOffset - navH - 8;
+  window.scrollTo({ top, behavior: 'smooth' });
+}
+
+// Update active nav button on scroll
+const sections = ['concepts','continuity','differentiability','connection','examples','interactive','practice'];
+const navBtns = document.querySelectorAll('.nav-btn');
+window.addEventListener('scroll', () => {
+  let current = 0;
+  sections.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top < 100) current = i;
+  });
+  navBtns.forEach((b, i) => b.classList.toggle('active', i === current));
+});
+
+// STEPPER TOGGLE
+function toggleSteps(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+  const btn = el.previousElementSibling;
+  btn.textContent = el.classList.contains('open') ? 'Hide Solution' : 'Show Step-by-Step Solution';
+}
+
+// ===== INTERACTIVE GRAPH =====
+const canvas = document.getElementById('mainCanvas');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+const PAD = 40;
+const XMIN = -3, XMAX = 3, YMIN = -2, YMAX = 5;
+
+function toCanvasX(x) { return PAD + (x - XMIN) / (XMAX - XMIN) * (W - 2*PAD); }
+function toCanvasY(y) { return H - PAD - (y - YMIN) / (YMAX - YMIN) * (H - 2*PAD); }
+function fromCanvasX(cx) { return XMIN + (cx - PAD) / (W - 2*PAD) * (XMAX - XMIN); }
+
+const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+const col = {
+  axis: isDark ? '#4a4060' : '#c8bee0',
+  curve: '#8b6fc9',
+  tangentL: '#c0566a',
+  tangentR: '#3a7d5a',
+  point: '#8b6fc9',
+  text: isDark ? '#c8bee0' : '#7a6e8a',
+  grid: isDark ? '#2e2840' : '#f3effa',
+  bg: isDark ? '#221e30' : '#ffffff',
+  open: isDark ? '#221e30' : '#ffffff'
+};
+
+const fns = {
+  abs: {
+    f: x => Math.abs(x),
+    label: 'f(x) = |x|',
+    isCont: a => true,
+    isDiff: a => Math.abs(a) > 0.01,
+    deriv: a => Math.abs(a) < 0.01 ? null : (a > 0 ? 1 : -1),
+    hasHole: a => false,
+    explain: a => Math.abs(a) < 0.1
+      ? 'At x=0: continuous (limit=value=0), but sharp corner → NOT differentiable. Left slope = −1, right slope = +1.'
+      : 'At this point: f is smooth, so it is both continuous and differentiable.'
+  },
+  x2: {
+    f: x => x*x,
+    label: 'f(x) = x²',
+    isCont: a => true,
+    isDiff: a => true,
+    deriv: a => 2*a,
+    hasHole: a => false,
+    explain: a => 'f(x) = x² is a polynomial — continuous and differentiable everywhere. f\'(a) = 2a = ' + (2*a).toFixed(2) + '.'
+  },
+  cbrt: {
+    f: x => Math.cbrt(x),
+    label: 'f(x) = x^(1/3)',
+    isCont: a => true,
+    isDiff: a => Math.abs(a) > 0.01,
+    deriv: a => Math.abs(a) < 0.01 ? null : (1/3)*Math.pow(Math.abs(a),-2/3),
+    hasHole: a => false,
+    explain: a => Math.abs(a) < 0.1
+      ? 'At x=0: continuous, but the tangent line is vertical (slope → ∞) → NOT differentiable.'
+      : 'At this point: both continuous and differentiable. f\'(a) = (1/3)a^(−2/3).'
+  },
+  jump: {
+    f: x => x < 0 ? x + 1 : x*x - 0.5,
+    label: 'Piecewise (jump at x=0)',
+    isCont: a => Math.abs(a) > 0.05,
+    isDiff: a => Math.abs(a) > 0.05,
+    deriv: a => Math.abs(a) < 0.05 ? null : (a < 0 ? 1 : 2*a),
+    hasHole: a => false,
+    explain: a => Math.abs(a) < 0.1
+      ? 'At x=0: left limit = 1, right limit = −0.5. Limits differ → JUMP DISCONTINUITY. Neither continuous nor differentiable.'
+      : 'Away from x=0, the function is continuous and differentiable.'
+  },
+  hole: {
+    f: x => Math.abs(x) < 0.05 ? NaN : (x*x - 1)/(x - 1),
+    label: 'Piecewise (hole at x=1)',
+    isCont: a => Math.abs(a - 1) > 0.05,
+    isDiff: a => Math.abs(a - 1) > 0.05,
+    deriv: a => Math.abs(a-1) < 0.05 ? null : 1,
+    hasHole: a => Math.abs(a - 1) < 0.05,
+    explain: a => Math.abs(a - 1) < 0.15
+      ? 'At x=1: f(x) = (x²−1)/(x−1) = x+1 for x≠1, but f(1) is undefined → REMOVABLE DISCONTINUITY (hole). Not continuous or differentiable at x=1.'
+      : 'Away from x=1, this simplifies to x+1, which is continuous and differentiable.'
+  },
+  smooth: {
+    f: x => x <= 1 ? x*x : 2*x - 1,
+    label: 'Piecewise (smooth join at x=1)',
+    isCont: a => true,
+    isDiff: a => true,
+    deriv: a => a <= 1 ? 2*a : 2,
+    hasHole: a => false,
+    explain: a => Math.abs(a - 1) < 0.15
+      ? 'At x=1: left limit = 1 = right limit = f(1) → continuous ✓. Left slope = 2(1)=2, right slope = 2 → differentiable ✓.'
+      : 'This piecewise function is both continuous and differentiable at x=1.'
+  }
+};
+
+function drawGraph() {
+  const fn = fns[document.getElementById('fnSelect').value];
+  const a = parseFloat(document.getElementById('xSlider').value);
+  document.getElementById('xVal').textContent = 'a = ' + a.toFixed(2);
+
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = col.bg;
+  ctx.fillRect(0,0,W,H);
+
+  // Grid
+  ctx.strokeStyle = col.grid;
+  ctx.lineWidth = 1;
+  for (let x = Math.ceil(XMIN); x <= XMAX; x++) {
+    ctx.beginPath();
+    ctx.moveTo(toCanvasX(x), PAD);
+    ctx.lineTo(toCanvasX(x), H-PAD);
+    ctx.stroke();
+  }
+  for (let y = Math.ceil(YMIN); y <= YMAX; y++) {
+    ctx.beginPath();
+    ctx.moveTo(PAD, toCanvasY(y));
+    ctx.lineTo(W-PAD, toCanvasY(y));
+    ctx.stroke();
+  }
+
+  // Axes
+  ctx.strokeStyle = col.axis;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(PAD, toCanvasY(0));
+  ctx.lineTo(W-PAD, toCanvasY(0));
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(toCanvasX(0), PAD);
+  ctx.lineTo(toCanvasX(0), H-PAD);
+  ctx.stroke();
+
+  // Axis labels
+  ctx.fillStyle = col.text;
+  ctx.font = '11px monospace';
+  ctx.textAlign = 'center';
+  for (let x = Math.ceil(XMIN); x <= XMAX; x++) {
+    if (x !== 0) ctx.fillText(x, toCanvasX(x), toCanvasY(0)+14);
+  }
+  ctx.textAlign = 'right';
+  for (let y = Math.ceil(YMIN); y <= YMAX; y++) {
+    if (y !== 0) ctx.fillText(y, toCanvasX(0)-5, toCanvasY(y)+4);
+  }
+
+  // Draw function curve
+  const fnKey = document.getElementById('fnSelect').value;
+  if (fnKey === 'hole') {
+    // Draw (x+1) with hole at x=1
+    ctx.strokeStyle = col.curve;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    let started = false;
+    for (let px = PAD; px <= W-PAD; px++) {
+      const x = fromCanvasX(px);
+      if (Math.abs(x - 1) < 0.05) { started = false; continue; }
+      const y = x + 1;
+      if (y < YMIN || y > YMAX) { started = false; continue; }
+      if (!started) { ctx.moveTo(px, toCanvasY(y)); started = true; }
+      else ctx.lineTo(px, toCanvasY(y));
+    }
+    ctx.stroke();
+    // Hole at x=1
+    const hx = toCanvasX(1), hy = toCanvasY(2);
+    ctx.beginPath();
+    ctx.arc(hx, hy, 5, 0, 2*Math.PI);
+    ctx.fillStyle = col.bg;
+    ctx.fill();
+    ctx.strokeStyle = col.curve;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  } else if (fnKey === 'jump') {
+    // Left branch
+    ctx.strokeStyle = col.curve;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    let started = false;
+    for (let px = PAD; px <= W-PAD; px++) {
+      const x = fromCanvasX(px);
+      if (x >= 0) break;
+      const y = x + 1;
+      if (y < YMIN || y > YMAX) { started=false; continue; }
+      if (!started) { ctx.moveTo(px, toCanvasY(y)); started=true; }
+      else ctx.lineTo(px, toCanvasY(y));
+    }
+    ctx.stroke();
+    // Right branch
+    ctx.beginPath();
+    started = false;
+    for (let px = PAD; px <= W-PAD; px++) {
+      const x = fromCanvasX(px);
+      if (x < 0) continue;
+      const y = x*x - 0.5;
+      if (y < YMIN || y > YMAX) { started=false; continue; }
+      if (!started) { ctx.moveTo(px, toCanvasY(y)); started=true; }
+      else ctx.lineTo(px, toCanvasY(y));
+    }
+    ctx.stroke();
+    // Open circle at x=0 for left branch (limit = 1)
+    const ox = toCanvasX(0), oy = toCanvasY(1);
+    ctx.beginPath(); ctx.arc(ox, oy, 5, 0, 2*Math.PI);
+    ctx.fillStyle = col.bg; ctx.fill();
+    ctx.strokeStyle = col.curve; ctx.lineWidth = 2; ctx.stroke();
+    // Filled circle at x=0 for right branch (value = -0.5)
+    const fx2 = toCanvasX(0), fy2 = toCanvasY(-0.5);
+    ctx.beginPath(); ctx.arc(fx2, fy2, 5, 0, 2*Math.PI);
+    ctx.fillStyle = col.curve; ctx.fill();
+  } else {
+    ctx.strokeStyle = col.curve;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    let started = false;
+    for (let px = PAD; px <= W-PAD; px++) {
+      const x = fromCanvasX(px);
+      const y = fn.f(x);
+      if (isNaN(y) || y < YMIN - 0.5 || y > YMAX + 0.5) { started = false; continue; }
+      if (!started) { ctx.moveTo(px, toCanvasY(Math.max(YMIN, Math.min(YMAX, y)))); started = true; }
+      else ctx.lineTo(px, toCanvasY(Math.max(YMIN, Math.min(YMAX, y))));
+    }
+    ctx.stroke();
+  }
+
+  // Point indicator
+  const fVal = fn.f(a);
+  if (!isNaN(fVal)) {
+    const px = toCanvasX(a), py = toCanvasY(Math.max(YMIN, Math.min(YMAX, fVal)));
+    ctx.beginPath();
+    ctx.arc(px, py, 6, 0, 2*Math.PI);
+    ctx.fillStyle = col.point;
+    ctx.fill();
+    ctx.fillStyle = col.text;
+    ctx.font = '12px monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText(`(${a.toFixed(2)}, ${fVal.toFixed(2)})`, px+10, py-8);
+  }
+
+  // Tangent lines (left and right)
+  const deriv = fn.deriv(a);
+  const isCont = fn.isCont(a);
+  const isDiff = fn.isDiff(a);
+
+  if (isCont && isDiff && deriv !== null && !isNaN(fVal)) {
+    const slope = deriv;
+    for (let dx = -2; dx <= 2; dx += 0.01) {
+      const x1 = a + dx - 0.01, x2 = a + dx;
+      const y1 = fVal + slope*(x1 - a), y2 = fVal + slope*(x2 - a);
+      if (Math.abs(x1 - a) > 1.5) continue;
+    }
+    // Draw single tangent
+    ctx.strokeStyle = col.tangentL;
+    ctx.lineWidth = 2;
+    ctx.setLineDash([5,3]);
+    ctx.beginPath();
+    const tx1 = a - 1.5, tx2 = a + 1.5;
+    const ty1 = fVal + deriv*(tx1-a), ty2 = fVal + deriv*(tx2-a);
+    ctx.moveTo(toCanvasX(tx1), toCanvasY(Math.max(YMIN, Math.min(YMAX, ty1))));
+    ctx.lineTo(toCanvasX(tx2), toCanvasY(Math.max(YMIN, Math.min(YMAX, ty2))));
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = col.tangentL;
+    ctx.font = '12px monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText(`slope = ${deriv.toFixed(2)}`, W-PAD-5, PAD+16);
+  } else if (!isDiff && isCont) {
+    // Draw two tangent lines for corner
+    const eps = 0.001;
+    const fnKey2 = document.getElementById('fnSelect').value;
+    let slopeL, slopeR;
+    if (fnKey2 === 'abs') { slopeL = a < 0 ? -1 : (Math.abs(a) < eps ? -1 : 1); slopeR = a > 0 ? 1 : (Math.abs(a) < eps ? 1 : -1); }
+    else { slopeL = (fn.f(a) - fn.f(a-eps))/eps; slopeR = (fn.f(a+eps) - fn.f(a))/eps; }
+
+    if (!isNaN(fVal)) {
+      [slopeL, slopeR].forEach((sl, i) => {
+        ctx.strokeStyle = i === 0 ? col.tangentL : col.tangentR;
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([4,3]);
+        ctx.beginPath();
+        const tx1 = a + (i===0 ? -1.5 : 0), tx2 = a + (i===0 ? 0 : 1.5);
+        const ty1 = fVal + sl*(tx1-a), ty2 = fVal + sl*(tx2-a);
+        ctx.moveTo(toCanvasX(tx1), toCanvasY(Math.max(YMIN, Math.min(YMAX, ty1))));
+        ctx.lineTo(toCanvasX(tx2), toCanvasY(Math.max(YMIN, Math.min(YMAX, ty2))));
+        ctx.stroke();
+        ctx.setLineDash([]);
+      });
+      ctx.fillStyle = col.text; ctx.font = '12px monospace'; ctx.textAlign = 'left';
+      ctx.fillStyle = col.tangentL; ctx.fillText(`Left slope = ${slopeL.toFixed(2)}`, PAD+5, PAD+16);
+      ctx.fillStyle = col.tangentR; ctx.fillText(`Right slope = ${slopeR.toFixed(2)}`, PAD+5, PAD+32);
+    }
+  }
+
+  // Vertical line at a
+  ctx.strokeStyle = isDark ? 'rgba(200,200,200,0.2)' : 'rgba(0,0,0,0.1)';
+  ctx.lineWidth = 1;
+  ctx.setLineDash([3,3]);
+  ctx.beginPath();
+  ctx.moveTo(toCanvasX(a), PAD);
+  ctx.lineTo(toCanvasX(a), H-PAD);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Update status
+  const isCont2 = fn.isCont(a);
+  const isDiff2 = fn.isDiff(a);
+  const deriv2 = fn.deriv(a);
+  document.getElementById('contStatus').innerHTML = isCont2
+    ? '<span style="color:var(--green)">✓ Yes — Continuous</span>'
+    : '<span style="color:var(--red)">✗ No — Discontinuous</span>';
+  document.getElementById('diffStatus').innerHTML = isDiff2
+    ? '<span style="color:var(--green)">✓ Yes — Differentiable</span>'
+    : '<span style="color:var(--red)">✗ No — Not Differentiable</span>';
+  document.getElementById('derivVal').textContent = (isDiff2 && deriv2 !== null) ? deriv2.toFixed(3) : 'DNE';
+  document.getElementById('explanationBox').textContent = fn.explain(a);
+
+  
+}
+
+function updateGraph() { drawGraph(); }
+
+// ===== SECANT CANVAS =====
+const sc = document.getElementById('secantCanvas');
+const sctx = sc.getContext('2d');
+const SW = sc.width, SH = sc.height;
+const SPAD = 40;
+const SXMIN = -2.5, SXMAX = 2.5, SYMIN = -1, SYMAX = 7;
+
+function toSX(x) { return SPAD + (x-SXMIN)/(SXMAX-SXMIN)*(SW-2*SPAD); }
+function toSY(y) { return SH-SPAD - (y-SYMIN)/(SYMAX-SYMIN)*(SH-2*SPAD); }
+
+function updateSecant() {
+  const a = parseFloat(document.getElementById('secA').value);
+  const h = parseFloat(document.getElementById('secH').value);
+  document.getElementById('secAVal').textContent = a.toFixed(1);
+  document.getElementById('secHVal').textContent = 'h = ' + h.toFixed(2);
+
+  const f = x => x*x; // f(x) = x²
+  const fa = f(a), fah = f(a+h);
+  const secSlope = (fah - fa) / h;
+  const trueSlope = 2*a;
+
+  sctx.clearRect(0,0,SW,SH);
+  sctx.fillStyle = col.bg;
+  sctx.fillRect(0,0,SW,SH);
+
+  // Grid
+  sctx.strokeStyle = col.grid; sctx.lineWidth = 1;
+  for (let x = Math.ceil(SXMIN); x <= SXMAX; x++) {
+    sctx.beginPath(); sctx.moveTo(toSX(x), SPAD); sctx.lineTo(toSX(x), SH-SPAD); sctx.stroke();
+  }
+  // Axes
+  sctx.strokeStyle = col.axis; sctx.lineWidth = 1.5;
+  sctx.beginPath(); sctx.moveTo(SPAD, toSY(0)); sctx.lineTo(SW-SPAD, toSY(0)); sctx.stroke();
+  sctx.beginPath(); sctx.moveTo(toSX(0), SPAD); sctx.lineTo(toSX(0), SH-SPAD); sctx.stroke();
+
+  // Axis labels
+  sctx.fillStyle = col.text; sctx.font='11px monospace'; sctx.textAlign='center';
+  for(let x=Math.ceil(SXMIN);x<=SXMAX;x++){if(x!==0)sctx.fillText(x,toSX(x),toSY(0)+14);}
+
+  // Parabola
+  sctx.strokeStyle = col.curve; sctx.lineWidth = 2.5;
+  sctx.beginPath();
+  let started = false;
+  for (let px = SPAD; px <= SW-SPAD; px++) {
+    const x = SXMIN + (px-SPAD)/(SW-2*SPAD)*(SXMAX-SXMIN);
+    const y = f(x);
+    if (y < SYMIN-0.2 || y > SYMAX+0.2) { started=false; continue; }
+    if(!started){sctx.moveTo(px,toSY(Math.min(SYMAX,y)));started=true;}
+    else sctx.lineTo(px,toSY(Math.min(SYMAX,y)));
+  }
+  sctx.stroke();
+
+  // Secant line
+  sctx.strokeStyle = '#d4829a'; sctx.lineWidth = 2; sctx.setLineDash([6,3]);
+  sctx.beginPath();
+  const sx1 = a - 0.5, sx2 = a + h + 0.5;
+  sctx.moveTo(toSX(sx1), toSY(Math.min(SYMAX,fa + secSlope*(sx1-a))));
+  sctx.lineTo(toSX(Math.min(SXMAX-0.1, sx2)), toSY(Math.min(SYMAX,fa + secSlope*(Math.min(SXMAX-0.1,sx2)-a))));
+  sctx.stroke(); sctx.setLineDash([]);
+
+  // True tangent
+  sctx.strokeStyle = col.tangentL; sctx.lineWidth = 2; sctx.setLineDash([4,4]);
+  sctx.beginPath();
+  sctx.moveTo(toSX(Math.max(SXMIN,a-1.2)), toSY(Math.min(SYMAX,fa + trueSlope*(Math.max(SXMIN,a-1.2)-a))));
+  sctx.lineTo(toSX(Math.min(SXMAX,a+1.2)), toSY(Math.min(SYMAX,fa + trueSlope*(Math.min(SXMAX,a+1.2)-a))));
+  sctx.stroke(); sctx.setLineDash([]);
+
+  // Points
+  [[a, fa, col.point], [a+h, fah, '#d4829a']].forEach(([x,y,c]) => {
+    sctx.beginPath(); sctx.arc(toSX(x), toSY(Math.min(SYMAX,y)), 5, 0, 2*Math.PI);
+    sctx.fillStyle = c; sctx.fill();
+  });
+
+  // Legend
+  sctx.font = '12px monospace'; sctx.textAlign = 'left';
+  [[col.tangentL, `Tangent slope = ${trueSlope.toFixed(2)}`], ['#d4829a', `Secant slope = ${secSlope.toFixed(2)}`]].forEach(([c,t],i) => {
+    sctx.fillStyle = c; sctx.fillText(t, SPAD+5, SPAD+16+i*18);
+  });
+
+  document.getElementById('secantInfo').innerHTML =
+    `f(x) = x² &nbsp;|&nbsp; a = ${a.toFixed(2)}, &nbsp;h = ${h.toFixed(2)}<br>` +
+    `Secant slope: [f(a+h) − f(a)] / h = [${fah.toFixed(3)} − ${fa.toFixed(3)}] / ${h.toFixed(2)} = <strong>${secSlope.toFixed(4)}</strong><br>` +
+    `True derivative f'(a) = 2a = <strong>${trueSlope.toFixed(4)}</strong><br>` +
+    `Difference: ${Math.abs(secSlope - trueSlope).toFixed(4)} &nbsp;(shrinks as h → 0)`;
+}
+
+// ===== QUIZ =====
+let answered = new Set();
+const correctMap = {};
+
+function checkQ(num, correct, correctMsg, wrongMsg) {
+  const radios = document.querySelectorAll(`input[name="q${num}"]`);
+  let selected = null;
+  radios.forEach(r => { if (r.checked) selected = r.value; });
+  if (!selected) {
+    const fb = document.getElementById('fb' + num);
+    fb.className = 'feedback wrong';
+    fb.innerHTML = 'Please select an answer first.';
+    fb.style.display = 'block';
+    return;
+  }
+
+  const fb = document.getElementById(`fb${num}`);
+  const isCorrect = selected === correct;
+  fb.className = 'feedback ' + (isCorrect ? 'correct' : 'wrong');
+  fb.innerHTML = (isCorrect ? '✓ ' : '✗ ') + (isCorrect ? correctMsg : wrongMsg);
+  if (window.MathJax && MathJax.typesetPromise) { MathJax.typesetPromise([fb]); }
+
+  if (!answered.has(num)) {
+    answered.add(num);
+    if (isCorrect) correctMap[num] = true;
+  }
+
+  // Update progress
+  const pct = (answered.size / 5) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('scoreText').textContent = `${answered.size} / 5 answered`;
+
+  if (answered.size === 5) showFinal();
+}
+
+function showFinal() {
+  const score = Object.keys(correctMap).length;
+  const fs = document.getElementById('finalScore');
+  fs.style.display = 'block';
+  const msgs = ['Keep reviewing and try again!', 'Good start — review the examples!', 'Getting there!', 'Nice work!', 'Almost perfect!', '🎉 Perfect score!'];
+  document.getElementById('finalMsg').textContent = `${score}/5 — ${msgs[score]}`;
+  document.getElementById('finalSub').textContent = score >= 4
+    ? 'You\'ve got this topic! Check the worked examples to confirm your understanding.'
+    : 'Revisit the Continuity and Connection sections, then try again.';
+}
+
+// INIT
+window.addEventListener('load', () => {
+  drawGraph();
+  updateSecant();
+});
+
+</script>
+
+</body>
+</html>
